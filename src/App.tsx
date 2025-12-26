@@ -3,6 +3,8 @@ import "./App.css";
 import { RandomNumber } from "./components/RandomNumber";
 
 const getCryptoNumber = async (): Promise<number> => {
+  // throw new Error("Failed to fetch number");
+
   const resp = await fetch(
     "https://www.random.org/integers/?num=1&min=1&max=500&col=1&base=10&format=plain&rnd=new"
   ).then((resp) => resp.json());
@@ -20,14 +22,13 @@ function App() {
   } = useQuery({
     queryKey: ["randomNumber"],
     queryFn: getCryptoNumber,
-    staleTime: 1000 * 5,
   });
 
   return (
     <>
       {isFetching ? <h1>Cargando...</h1> : <h1>Número: {number}</h1>}
 
-      <RandomNumber />
+      {/* <RandomNumber /> */}
 
       <div>{JSON.stringify(error)}</div>
       <button disabled={isLoading} onClick={() => refetch()}>
