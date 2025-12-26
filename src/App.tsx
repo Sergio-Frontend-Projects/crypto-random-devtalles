@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import "./App.css";
+import { RandomNumber } from "./components/RandomNumber";
 
 const getCryptoNumber = async (): Promise<number> => {
   const resp = await fetch(
@@ -19,11 +20,15 @@ function App() {
   } = useQuery({
     queryKey: ["randomNumber"],
     queryFn: getCryptoNumber,
+    staleTime: 1000 * 5,
   });
 
   return (
     <>
       {isFetching ? <h1>Cargando...</h1> : <h1>Número: {number}</h1>}
+
+      <RandomNumber />
+
       <div>{JSON.stringify(error)}</div>
       <button disabled={isLoading} onClick={() => refetch()}>
         Nuevo número
